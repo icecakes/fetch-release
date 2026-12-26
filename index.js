@@ -34,7 +34,10 @@ async function fetch_release() {
             }
             core.setFailed(`no matching release (re = ${match})`);
         } catch (err) {
-            console.log("Retry after 10s\n");
+            console.log(`Request failed: ${err.message}`);
+            console.log(`HTTP status: ${err.response?.status ?? "N/A"}`);
+            console.log(`Response: ${JSON.stringify(err.response?.data ?? {})}`);
+            console.log("Retry after 10s");
             await sleep(10);
         }
     }
